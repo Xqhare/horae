@@ -1,6 +1,14 @@
 // include README as doc
 #![doc = include_str!("../README.md")]
-#![allow(clippy::wrong_self_convention)]
+#![warn(missing_docs)]
+#![warn(clippy::pedantic)]
+#![warn(clippy::all)]
+#![warn(clippy::restriction)]
+#![expect(
+    clippy::wrong_self_convention,
+    clippy::single_call_fn,
+    reason = "Blanket allow"
+)]
 
 use std::time::Duration;
 

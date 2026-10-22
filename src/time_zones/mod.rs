@@ -2,6 +2,7 @@ mod ffi;
 
 pub use ffi::detect_local_offset;
 
+#[expect(missing_docs, reason = "Self-explanatory enum member names")]
 /// All supported timezones can be found [here](https://en.wikipedia.org/wiki/List_of_time_zone_abbreviations).
 /// The list is up to date as of 2024-10-20;
 #[derive(Debug, PartialEq, Copy, Clone)]
@@ -247,6 +248,7 @@ impl From<String> for TimeZone {
 }
 
 impl TimeZone {
+    #[expect(clippy::)]
     /// Returns all time zones
     /// Convenient for testing or showing all time zones
     #[must_use]
