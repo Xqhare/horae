@@ -1,5 +1,6 @@
 // include README as doc
 #![doc = include_str!("../README.md")]
+#![allow(clippy::wrong_self_convention)]
 
 use std::time::Duration;
 
