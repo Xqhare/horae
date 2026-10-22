@@ -32,6 +32,7 @@ It is simply another library for my tech-stack.
 - Subtract a date and time and another date and time to get a duration
 - RFC 3339 support (parsing and formatting)
 - RFC 9557 support (parsing and formatting with extended information)
+- Linux, macOS, and Windows support (Though macOS and Windows remain untested and thus theoretical)
 
 ## Performance
 
