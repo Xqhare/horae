@@ -248,7 +248,6 @@ impl From<String> for TimeZone {
 }
 
 impl TimeZone {
-    #[expect(clippy::)]
     /// Returns all time zones
     /// Convenient for testing or showing all time zones
     #[must_use]

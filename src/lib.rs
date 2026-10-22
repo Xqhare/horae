@@ -5,8 +5,13 @@
 #![warn(clippy::all)]
 #![warn(clippy::restriction)]
 #![expect(
+    clippy::blanket_clippy_restriction_lints,
     clippy::wrong_self_convention,
     clippy::single_call_fn,
+    clippy::pub_use,
+    clippy::mod_module_files,
+    clippy::std_instead_of_core,
+    clippy::absolute_paths,
     reason = "Blanket allow"
 )]
 
