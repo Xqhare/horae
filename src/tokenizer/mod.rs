@@ -5,7 +5,7 @@ pub use tokens::Token;
 pub use tokens::Unit;
 
 /// Tokensize the format argument from `.format()`
-pub fn tokenize<S: Into<String>>(format: S) -> Vec<Token> {
+pub fn tokenize<S>(format: S) -> Vec<Token> where S: Into<String> {
     let tmp_into_bind: String = format.into();
     let sepatated = tmp_into_bind.split('%');
     let mut generated_tokens = Vec::new();

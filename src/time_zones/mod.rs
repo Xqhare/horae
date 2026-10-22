@@ -220,16 +220,16 @@ impl std::fmt::Display for TimeZone {
             .chars()
             .map(|c| {
                 if c.is_uppercase() {
-                    " ".to_string() + &c.to_string()
+                    return " ".to_owned() + &c.to_string()
                 } else {
                     c.to_string()
                 }
             })
             .collect::<String>();
-        tmp = tmp.trim().to_string();
+        tmp = tmp.trim().to_owned();
         // hacky but hey
         if tmp == "Utc" {
-            tmp = "Coordinated Universal Time".to_string();
+            tmp = "Coordinated Universal Time".to_owned();
         }
         write!(f, "{tmp}")
     }

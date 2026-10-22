@@ -119,7 +119,7 @@ pub fn is_this_year_leap_year(year: u16) -> bool {
 ///
 /// I am accurate to the second without it...
 /// Im gonna leave it it because it was a lot of works
-#[allow(dead_code)]
+#[expect(dead_code)]
 pub fn leap_seconds_since_epoch(years_since_epoch: u16) -> u16 {
     let mut leap_seconds = 0;
     for tuple in LEAP_SECONDS_ARRAY {
@@ -148,7 +148,7 @@ pub fn make_now_time(rest_timestamp: f64) -> Time {
 }
 
 /// Creates a new date from a unix timestamp
-#[allow(unused_assignments)]
+#[expect(unused_assignments)]
 pub fn make_now_date(timestamp: f64) -> (Date, f64, f64) {
     let mut tmp_timestamp = timestamp;
 

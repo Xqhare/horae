@@ -1,5 +1,5 @@
 use std::fs::File;
-use std::io::{Read, Seek, SeekFrom};
+use std::io::{Read as _, Seek as _, SeekFrom};
 
 /// Detects the current local UTC offset by reading /etc/localtime.
 #[must_use]
@@ -36,7 +36,7 @@ fn parse_tzif(file: &mut File) -> Option<f64> {
     }
 
     // Read ttinfo
-    file.seek(SeekFrom::Current((type_idx * 6) as i64)).ok()?;
+    file.seek(SeekFrom::Current(i64::from(type_idx * 6))).ok()?;
     let mut ttinfo = [0u8; 6];
     file.read_exact(&mut ttinfo).ok()?;
 
@@ -82,7 +82,7 @@ fn parse_transition_times(
         for t in transition_times.iter_mut().take(tzh_timecnt) {
             let mut buf = [0u8; 4];
             file.read_exact(&mut buf).ok()?;
-            *t = i32::from_be_bytes(buf) as i64;
+            *t = i64::from(i32::from_be_bytes(buf));
         }
         Some(transition_times)
     }

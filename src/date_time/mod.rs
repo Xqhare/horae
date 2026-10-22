@@ -351,18 +351,16 @@ impl DateTime {
         let second = if s.len() < 19 {
             pos = 17;
             0
+        } else if s.as_bytes()[16] == b'Z'
+            || s.as_bytes()[16] == b'z'
+            || s.as_bytes()[16] == b'+'
+            || s.as_bytes()[16] == b'-'
+        {
+            pos = 16;
+            0
         } else {
-            if s.as_bytes()[16] == b'Z'
-                || s.as_bytes()[16] == b'z'
-                || s.as_bytes()[16] == b'+'
-                || s.as_bytes()[16] == b'-'
-            {
-                pos = 16;
-                0
-            } else {
-                pos = 19;
-                s[17..19].parse::<u8>().ok()?
-            }
+            pos = 19;
+            s[17..19].parse::<u8>().ok()?
         };
 
         let mut subseconds = 0.0;
@@ -404,12 +402,10 @@ impl DateTime {
             } else {
                 return None;
             }
+        } else if s.ends_with('Z') || s.ends_with('z') {
+            offset = 0.0;
         } else {
-            if s.ends_with("Z") || s.ends_with("z") {
-                offset = 0.0;
-            } else {
-                return None;
-            }
+            return None;
         }
 
         if year < 1970

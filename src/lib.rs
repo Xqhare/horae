@@ -1,5 +1,5 @@
 // include README as doc
-#![doc = include_str!("../README.md")]
+#![cfg_attr(doc, doc = include_str!("../README.md"))]
 #![warn(missing_docs)]
 #![warn(clippy::pedantic)]
 #![warn(clippy::all)]
@@ -107,6 +107,7 @@ impl Utc {
     ///
     /// # Returns
     /// `None` if the `XffValue` is not of type `XffValue::DateTime`.
+    #[must_use]
     pub fn from_xffvalue(value: XffValue) -> Option<Utc> {
         DateTime::from_xffvalue(value).map(|date_time| Utc { date_time })
     }
@@ -122,7 +123,7 @@ impl Utc {
     /// cest_now.with_timezone(TimeZone::CentralEuropeanSummerTime);
     /// println!("CEST: {}", cest_now);
     /// ```
-    pub fn with_timezone<T: Into<TimeZone>>(&mut self, timezone: T) {
+    pub fn with_timezone<T>(&mut self, timezone: T) where T: Into<TimeZone> {
         self.date_time.with_timezone(timezone.into());
     }
 
