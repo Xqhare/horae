@@ -59,7 +59,7 @@ impl DateTime {
     pub fn from_xffvalue(value: XffValue) -> Option<DateTime> {
         match value {
             XffValue::DateTime(xff) => {
-                Some(DateTime::from_timestamp(xff.as_unix_timestamp() as f64))
+                Some(DateTime::from_timestamp(xff.as_unix_timestamp()))
             }
             _ => None,
         }
@@ -413,10 +413,8 @@ impl DateTime {
         }
 
         if year < 1970
-            || month < 1
-            || month > 12
-            || day < 1
-            || day > 31
+            || !(1..=12).contains(&month)
+            || !(1..=31).contains(&day)
             || hour > 23
             || minute > 59
             || second > 60
