@@ -8,3 +8,8 @@ mod windows;
 use windows as sys;
 
 pub use sys::detect_local_offset;
+
+#[test]
+fn basic_local_offset() {
+    assert!(detect_local_offset().is_some());
+}

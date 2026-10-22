@@ -220,7 +220,7 @@ impl std::fmt::Display for TimeZone {
             .chars()
             .map(|c| {
                 if c.is_uppercase() {
-                    return " ".to_owned() + &c.to_string()
+                    format!(" {c}")
                 } else {
                     c.to_string()
                 }
@@ -229,7 +229,7 @@ impl std::fmt::Display for TimeZone {
         tmp = tmp.trim().to_owned();
         // hacky but hey
         if tmp == "Utc" {
-            tmp = "Coordinated Universal Time".to_owned();
+            "Coordinated Universal Time".clone_into(&mut tmp);
         }
         write!(f, "{tmp}")
     }
@@ -455,6 +455,7 @@ impl TimeZone {
         ]
     }
 
+    #[expect(clippy::match_same_arms, reason = "too much work")]
     /// Returns the utc offset
     /// The format is in xx.yy
     /// where xx is hours and yy fractions of an hour

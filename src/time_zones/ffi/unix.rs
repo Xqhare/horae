@@ -55,7 +55,10 @@ fn parse_transition_times(
 
     // If version 2 or 3, skip version 1 data and read version 2 header
     if version == b'2' || version == b'3' {
-        let skip = tzh_timecnt * 4 + tzh_timecnt + tzh_typecnt * 6 + tzh_charcnt;
+        let skip = tzh_timecnt
+            .saturating_mul(5)
+            .saturating_add(tzh_typecnt.saturating_mul(6))
+            .saturating_add(tzh_charcnt);
         // Also skip leap seconds (8 bytes each), and indicators (1 byte each)
         let tzh_ttisutcnt = i32::from_be_bytes(header[20..24].try_into().unwrap()) as usize;
         let tzh_ttisstdcnt = i32::from_be_bytes(header[24..28].try_into().unwrap()) as usize;
