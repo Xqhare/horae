@@ -1,6 +1,5 @@
 // include README as doc
 #![doc = include_str!("../README.md")]
-<<<<<<< HEAD
 #![warn(missing_docs)]
 #![warn(clippy::pedantic)]
 #![warn(clippy::all)]
@@ -30,8 +29,6 @@
     clippy::float_arithmetic,
     reason = "Blanket allow"
 )]
-=======
->>>>>>> parent of d1ca9bd (make clippy happy)
 
 use std::time::Duration;
 
