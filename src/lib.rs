@@ -1,5 +1,5 @@
 // include README as doc
-#![cfg_attr(doc, doc = include_str!("../README.md"))]
+#![doc = include_str!("../README.md")]
 #![warn(missing_docs)]
 #![warn(clippy::pedantic)]
 #![warn(clippy::all)]
@@ -12,6 +12,21 @@
     clippy::mod_module_files,
     clippy::std_instead_of_core,
     clippy::absolute_paths,
+    clippy::missing_docs_in_private_items,
+    clippy::implicit_return,
+    clippy::question_mark_used,
+    clippy::indexing_slicing,
+    clippy::pattern_type_mismatch,
+    clippy::arbitrary_source_item_ordering,
+    clippy::doc_paragraphs_missing_punctuation,
+    clippy::exhaustive_enums,
+    clippy::min_ident_chars,
+    clippy::missing_trait_methods,
+    clippy::as_conversions,
+    clippy::shadow_reuse,
+    clippy::doc_include_without_cfg,
+    clippy::missing_inline_in_public_items,
+    clippy::float_arithmetic,
     reason = "Blanket allow"
 )]
 
@@ -123,7 +138,10 @@ impl Utc {
     /// cest_now.with_timezone(TimeZone::CentralEuropeanSummerTime);
     /// println!("CEST: {}", cest_now);
     /// ```
-    pub fn with_timezone<T>(&mut self, timezone: T) where T: Into<TimeZone> {
+    pub fn with_timezone<T>(&mut self, timezone: T)
+    where
+        T: Into<TimeZone>,
+    {
         self.date_time.with_timezone(timezone.into());
     }
 
@@ -501,6 +519,8 @@ impl PartialOrd for Utc {
 impl Eq for Utc {}
 
 impl Ord for Utc {
+    #[expect(clippy::unwrap_used, reason = "Can't fail")]
+    #[inline]
     fn cmp(&self, other: &Utc) -> std::cmp::Ordering {
         self.date_time.partial_cmp(&other.date_time).unwrap()
     }
