@@ -474,6 +474,10 @@ impl PartialEq for Utc {
     }
 }
 
+#[expect(
+    clippy::non_canonical_partial_ord_impl,
+    reason = "Would result in recursion"
+)]
 impl PartialOrd for Utc {
     fn partial_cmp(&self, other: &Utc) -> Option<std::cmp::Ordering> {
         self.date_time.partial_cmp(&other.date_time)
