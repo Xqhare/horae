@@ -1,7 +1,8 @@
 [package]
 name = "horae"
-version = "1.4.0"
+version = "1.4.1"
 edition = "2024"
 
 [dependencies]
 aequa = { git = "https://github.com/xqhare/aequa.git" }
+nemesis = { git = "https://github.com/xqhare/nemesis.git" }

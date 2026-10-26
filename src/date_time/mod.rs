@@ -1,9 +1,10 @@
-use aequa::XffValue;
+use aequa::{XffSerde, XffValue};
 use common::{
     SECONDS_IN_DAY, SECONDS_IN_HOUR, SECONDS_IN_MINUTE, SECONDS_IN_YEAR, days_in_month,
     is_this_year_leap_year, leap_years_since_epoch, make_now_date, make_now_time, week_day,
 };
 use date::Date;
+use nemesis::NemesisError;
 use time::Time;
 
 use crate::{
@@ -30,6 +31,24 @@ pub struct DateTime {
     pub timezone: f64,
 }
 
+impl XffSerde for DateTime {
+    fn to_xff(&self) -> XffValue {
+        XffValue::DateTime(aequa::DateTime::from(self.unix_timestamp_u64()))
+    }
+    fn from_xff(xff: &XffValue) -> Result<Self, NemesisError>
+    where
+        Self: Sized,
+    {
+        match xff {
+            XffValue::DateTime(dt) => Ok(DateTime::from_timestamp(dt.as_unix_timestamp())),
+            _ => Err(
+                NemesisError::new("Horae loading DateTime", "Invalid XFF value.")
+                    .add_ctx(format!("Value not a DateTime. Value: {xff:?}")),
+            ),
+        }
+    }
+}
+
 impl DateTime {
     /// Instantiates a new `DateTime` with the current date and time.
     pub fn now() -> DateTime {
@@ -47,21 +66,6 @@ impl DateTime {
             time,
             unix_timestamp,
             timezone: 0.0,
-        }
-    }
-
-    /// Cast the `DateTime` to an `XFFValue::DateTime`.
-    pub fn to_xffvalue(&self) -> XffValue {
-        XffValue::DateTime(aequa::DateTime::from(self.unix_timestamp_u64()))
-    }
-
-    /// Instantiates a new `DateTime` from an `XFFValue::DateTime`.
-    pub fn from_xffvalue(value: XffValue) -> Option<DateTime> {
-        match value {
-            XffValue::DateTime(xff) => {
-                Some(DateTime::from_timestamp(xff.as_unix_timestamp()))
-            }
-            _ => None,
         }
     }
 
