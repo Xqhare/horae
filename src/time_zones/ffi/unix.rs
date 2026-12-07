@@ -9,7 +9,7 @@ pub fn detect_local_offset() -> Option<f64> {
 }
 
 fn parse_tzif(file: &mut File) -> Option<f64> {
-    let mut header = [0u8; 44];
+    let mut header = [0_u8; 44];
     file.read_exact(&mut header).ok()?;
 
     if &header[0..4] != b"TZif" {
@@ -19,7 +19,7 @@ fn parse_tzif(file: &mut File) -> Option<f64> {
     let tzh_timecnt = i32::from_be_bytes(header[32..36].try_into().unwrap()) as usize;
     let transition_times = parse_transition_times(file, &mut header, tzh_timecnt)?;
 
-    let mut type_indices = vec![0u8; tzh_timecnt];
+    let mut type_indices = vec![0_u8; tzh_timecnt];
     file.read_exact(&mut type_indices).ok()?;
 
     let mut type_idx = 0;
@@ -37,7 +37,7 @@ fn parse_tzif(file: &mut File) -> Option<f64> {
 
     // Read ttinfo
     file.seek(SeekFrom::Current((type_idx * 6) as i64)).ok()?;
-    let mut ttinfo = [0u8; 6];
+    let mut ttinfo = [0_u8; 6];
     file.read_exact(&mut ttinfo).ok()?;
 
     let utoff = i32::from_be_bytes(ttinfo[0..4].try_into().unwrap());
@@ -73,17 +73,17 @@ fn parse_transition_times(
             return None;
         }
         // Read 64-bit transitions
-        let mut transition_times = vec![0i64; tzh_timecnt];
+        let mut transition_times = vec![0_i64; tzh_timecnt];
         for i in 0..tzh_timecnt {
-            let mut buf = [0u8; 8];
+            let mut buf = [0_u8; 8];
             file.read_exact(&mut buf).ok()?;
             transition_times[i] = i64::from_be_bytes(buf);
         }
         Some(transition_times)
     } else {
-        let mut transition_times = vec![0i64; tzh_timecnt];
+        let mut transition_times = vec![0_i64; tzh_timecnt];
         for i in 0..tzh_timecnt {
-            let mut buf = [0u8; 4];
+            let mut buf = [0_u8; 4];
             file.read_exact(&mut buf).ok()?;
             transition_times[i] = i64::from(i32::from_be_bytes(buf));
         }
