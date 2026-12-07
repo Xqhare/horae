@@ -1,0 +1,13 @@
+{
+  "build":  {},
+  "test": {},
+  "examples-test": {},
+  "doc": {},
+  "doc-test": {},
+  "clippy": {},
+  "format": {},
+  "update": {},
+  "license": {},
+  "requires": ["aequa", "nemesis"]
+}
+
